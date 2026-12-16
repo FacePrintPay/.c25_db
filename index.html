@@ -1,240 +1,80 @@
-<!DOCTYPE html><html><head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PaTHos Virtual Platform Documentation</title>
-    <!-- Tailwind CSS with production optimization -->
-    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                }
-            }
-        }
-    </script>
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2316a34a'%3E%3Cpath d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/%3E%3C/svg%3E"/>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-</head><body class="bg-gray-50">
-<main class="max-w-4xl mx-auto p-6">
-<div class="flex justify-between items-center border-b border-white/15 pb-4 mb-6">
-<h1 class="text-2xl font-bold">.c25_db</h1>
-<button onclick="m.style.display='flex';q.focus()" class="px-3 py-1.5 rounded bg-white/10 border border-white/20 text-xs">AI Prompt</button>
-</div><div class="mb-4 p-4 rounded border border-white/10 bg-white/5"><div class="font-bold text-xs mb-2">c25_db.py</div><pre class="text-xs whitespace-pre-wrap opacity-80">#!/usr/bin/env python3
-&quot;&quot;&quot;C25 SQLite Persistence - Sovereign, Offline-First, Queryable&quot;&quot;&quot;
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>.c25_db | Constellation-25 &amp; AiMetaverse</title>
+  
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <meta http-equiv="refresh" content="0; url=https://docs.github.com/pages" />
+    <link rel="icon" type="image/x-icon" href="https://github.io/favicon.ico" />
+    <link type="text/css" href="https://github.io/css/pages.css" media="all" rel="stylesheet">
 
-import sqlite3, json, time, hashlib, os
-from pathlib import Path
-from typing import Optional, List, Dict, Any
-from datetime import datetime
-from contextlib import contextmanager
+    <!-- Begin Jekyll SEO tag v2.8.0 -->
 
-DB_PATH = os.path.expanduser(&quot;~/.c25_db/c25_sovereign.db&quot;)
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="GitHub Pages" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Websites for you and your projects, hosted directly from your GitHub repository. Just edit, push, and your changes are live." />
+<meta property="og:description" content="Websites for you and your projects, hosted directly from your GitHub repository. Just edit, push, and your changes are live." />
+<link rel="canonical" href="https://pages.github.com/" />
+<meta property="og:url" content="https://pages.github.com/" />
+<meta property="og:site_name" content="GitHub Pages" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="GitHub Pages" />
+<meta name="twitter:site" content="@github" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","description":"Websites for you and your projects, hosted directly from your GitHub repository. Just edit, push, and your changes are live.","headline":"GitHub Pages","name":"GitHub Pages","url":"https://pages.github.com/"}</script>
+<!-- End Jekyll SEO tag -->
 
-@contextmanager
-def get_db():
-    &quot;&quot;&quot;Context manager for database connections&quot;&quot;&quot;
-    Path(DB_PATH).parent.mkdir(parents=True, exist_ok=True)
-    conn = sqlite3.connect(DB_PATH, timeout=30)
-    conn.row_factory = sqlite3.Row
-    _init_db(conn)
-    try:
-        yield conn
-    finally:
-        conn.close()
+  
+  
+  <style>
+    .c25-topbar { position:sticky; top:0; z-index:999; display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; padding:12px 20px; background:rgba(7,10,20,0.9); backdrop-filter:blur(12px); border-bottom:1px solid rgba(148,163,184,0.18); }
+    .c25-topbar a { color:#e2e8f0; text-decoration:none; font-size:0.85rem; font-weight:600; padding:6px 12px; border-radius:8px; border:1px solid rgba(148,163,184,0.22); }
+    .c25-topbar a.btn-obs { background:#7c3aed; border-color:#7c3aed; color:#fff; }
+    .c25-topbar a.btn-grp { background:#0d9488; border-color:#0d9488; color:#fff; }
+    .c25-wrap { max-width:1080px; margin:0 auto; padding:2.2rem 1.25rem; }
+    .c25-box { background:rgba(15,23,42,0.82); border:1px solid rgba(148,163,184,0.18); border-radius:16px; padding:1.6rem; margin-bottom:1.25rem; }
+    .c25-badge { display:inline-block; padding:4px 12px; border-radius:999px; border:1px solid #38bdf8; color:#38bdf8; font-size:0.78rem; font-weight:600; margin-bottom:0.75rem; }
+    .c25-cols { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:1.1rem; }
+  </style>
+</head>
+<body>
+  <header class="c25-topbar">
+    <div><strong>CONSTELLATION-25</strong> <span style="color:#38bdf8;">// .c25_db</span></div>
+    <nav style="display:flex;flex-wrap:wrap;gap:8px;">
+      <a href="https://github.io" target="_blank">AiMetaverse Live</a>
+      <a class="btn-obs" href="https://github.io.c25_db&repo=FacePrintPay/.c25_db" target="_blank">Obsidian WebView &nearr;</a>
+      <a class="btn-grp" href="https://github.io.c25_db&repo=FacePrintPay/.c25_db" target="_blank">System Graph &nearr;</a>
+      <a href="canvas.html">AIOS Canvas</a>
+      <a href="sponsorship.html">Sponsorship</a>
+    </nav>
+  </header>
 
-def _init_db(conn: sqlite3.Connection):
-    &quot;&quot;&quot;Initialize database schema&quot;&quot;&quot;
-    conn.executescript(&quot;&quot;&quot;
-        -- Agent execution history
-        CREATE TABLE IF NOT EXISTS agent_runs (
-            id TEXT PRIMARY KEY,
-            agent_name TEXT NOT NULL,
-            task_type TEXT NOT NULL,
-            prompt TEXT,
-            response TEXT,
-            status TEXT DEFAULT &#x27;pending&#x27;,
-            started_at TEXT NOT NULL,
-            completed_at TEXT,
-            tokens_used INTEGER,
-            latency_ms REAL,
-            error TEXT,
-            metadata TEXT,
-            user_id TEXT
-        );
-        
-        -- Agent-to-agent messages
-        CREATE TABLE IF NOT EXISTS agent_messages (
-            id TEXT PRIMARY KEY,
-            from_agent TEXT NOT NULL,
-            to_agent TEXT NOT NULL,
-            message_type TEXT NOT NULL,
-            content TEXT NOT NULL,
-            status TEXT DEFAULT &#x27;pending&#x27;,
-            created_at TEXT NOT NULL,
-            delivered_at TEXT,
-            read_at TEXT,
-            metadata TEXT
-        );
-        
-        -- User sessions &amp; auth
-        CREATE TABLE IF NOT EXISTS user_sessions (
-            id TEXT PRIMARY KEY,
-            user_id TEXT NOT NULL,
-            bio_hash TEXT,
-            created_at TEXT NOT NULL,
-            last_activity TEXT,
-            expires_at TEXT,
-            metadata TEXT
-        );
-        
-        -- LLM request cache (for sovereignty audit)
-        CREATE TABLE IF NOT EXISTS llm_cache (
-            id TEXT PRIMARY KEY,
-            provider TEXT NOT NULL,
-            model TEXT NOT NULL,
-            prompt_hash TEXT NOT NULL,
-            response TEXT,
-            tokens_used INTEGER,
-            latency_ms REAL,
-            cached_at TEXT NOT NULL,
-            expires_at TEXT
-        );
-        
-        -- Indexes for performance
-        CREATE INDEX IF NOT EXISTS idx_agent_runs_user ON agent_runs(user_id, started_at DESC);
-        CREATE INDEX IF NOT EXISTS idx_agent_messages_to ON agent_messages(to_agent, status, created_at);
-        CREATE INDEX IF NOT EXISTS idx_llm_cache_hash ON llm_cache(prompt_hash, provider);
-    &quot;&quot;&quot;)
-    conn.commit()
+  <main class="c25-wrap">
+    <section class="c25-box">
+      <div class="c25-badge">LAYER_2_DOMAIN_ENGINES &bull; Apache-2.0</div>
+      
+      <h1 style="margin:0.25rem 0 0.6rem;font-size:2rem;">.c25_db</h1>
+      <p style="opacity:0.88;font-size:1.05rem;line-height:1.6;">Sovereign AIOS module for FacePrintPay/.c25_db.</p>
+      <p style="font-size:0.9rem;opacity:0.8;"><strong>Repository:</strong> <code>FacePrintPay/.c25_db</code> &bull; <strong>Stack:</strong> <code>HTML • JS • Python • SQL</code></p>
+    </section>
 
-# Agent Runs
-def save_agent_run(agent_name: str, task_type: str, prompt: str, response: str,
-                  status: str = &#x27;completed&#x27;, tokens_used: int = None,
-                  latency_ms: float = None, error: str = None,
-                  metadata: Dict = None, user_id: str = None) -&gt; str:
-    &quot;&quot;&quot;Save an agent execution to database&quot;&quot;&quot;
-    run_id = hashlib.sha256(f&quot;{agent_name}:{task_type}:{time.time()}&quot;.encode()).hexdigest()[:16]
-    now = datetime.now().isoformat()
-    
-    with get_db() as conn:
-        conn.execute(&quot;&quot;&quot;
-            INSERT INTO agent_runs 
-            (id, agent_name, task_type, prompt, response, status, started_at, completed_at, 
-             tokens_used, latency_ms, error, metadata, user_id)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-        &quot;&quot;&quot;, (
-            run_id, agent_name, task_type, prompt, response, status, now, 
-            now if status != &#x27;pending&#x27; else None,
-            tokens_used, latency_ms, error,
-            json.dumps(metadata) if metadata else None,
-            user_id
-        ))
-        conn.commit()
-    
-    return run_id
-
-def get_agent_history(user_id: Optional[str] = None, agent_name: Optional[str] = None,
-                     limit: int = 50, offset: int = 0) -&gt; List[Dict]:
-    &quot;&quot;&quot;Query agent execution history&quot;&quot;&quot;
-    with get_db() as conn:
-        query = &quot;SELECT * FROM agent_runs WHERE 1=1&quot;
-        params = []
-        if user_id:
-            query += &quot; AND user_id = ?&quot;
-            params.append(user_id)
-        if agent_name:
-            query += &quot; AND agent_name = ?&quot;
-            params.append(agent_name)
-        query += &quot; ORDER BY started_at DESC LIMIT ? OFFSET ?&quot;
-        params.extend([limit, offset])
-        
-        rows = conn.execute(query, params).fetchall()
-        return [dict(row) for row in rows]
-
-# Agent Messages (for agent-to-agent communication)
-def send_agent_message(from_agent: str, to_agent: str, message_type: str,
-                      content: str, metadata: Dict = None) -&gt; str:
-    &quot;&quot;&quot;Send a message from one agent to another&quot;&quot;&quot;
-    msg_id = hashlib.sha256(f&quot;{from_agent}:{to_agent}:{time.time()}&quot;.encode()).hexdigest()[:16]
-    now = datetime.now().isoformat()
-    
-    with get</pre></div><div class="mb-4 p-4 rounded border border-white/10 bg-white/5"><div class="font-bold text-xs mb-2">vercel.json</div><pre class="text-xs whitespace-pre-wrap opacity-80">{
-  &quot;version&quot;: 2,
-  &quot;buildCommand&quot;: &quot;&quot;,
-  &quot;outputDirectory&quot;: &quot;.&quot;,
-  &quot;cleanUrls&quot;: true,
-  &quot;trailingSlash&quot;: false
-}
-</pre></div><div class="mb-4 p-4 rounded border border-white/10 bg-white/5"><div class="font-bold text-xs mb-2">.aios/blueprint.md</div><pre class="text-xs whitespace-pre-wrap opacity-80"># AI OS Blueprint for .c25_db
-
-Project:
-- .c25_db
-- AI OS runtime
-
-Primary agents:
-1. Security controls
-2. Memory orchestration
-3. Tool routing
-4. Governed execution
-
-Operational loop:
-Plan -&gt; Reason -&gt; Tool -&gt; Validate -&gt; Repeat
-
-Governance:
-- sandbox risky shell actions
-- require human approval for high-risk operations
-- keep memory, logs, and state audited
-- validate every tool invocation
-</pre></div><div class="mb-4 p-4 rounded border border-white/10 bg-white/5"><div class="font-bold text-xs mb-2">.aios/manifest.json</div><pre class="text-xs whitespace-pre-wrap opacity-80">{
-  &quot;project&quot;: &quot;.c25_db&quot;,
-  &quot;tagline&quot;: &quot;AI OS runtime&quot;,
-  &quot;ai_os&quot;: true,
-  &quot;layers&quot;: {
-    &quot;ui&quot;: [&quot;TypeScript&quot;, &quot;HTML&quot;, &quot;CSS&quot;],
-    &quot;orchestration&quot;: [&quot;Python&quot;, &quot;Agent loops&quot;, &quot;Memory&quot;, &quot;Model routing&quot;],
-    &quot;system_engine&quot;: [&quot;C++&quot;, &quot;Rust&quot;, &quot;Vector DB&quot;, &quot;LLM runtime&quot;],
-    &quot;kernel_core&quot;: [&quot;C&quot;, &quot;Assembly&quot;, &quot;HAL&quot;, &quot;MMU&quot;]
-  },
-  &quot;agents&quot;: [
-    &quot;Security controls&quot;,
-    &quot;Memory orchestration&quot;,
-    &quot;Tool routing&quot;,
-    &quot;Governed execution&quot;
-  ]
-}
-</pre></div><div class="mb-4 p-4 rounded border border-white/10 bg-white/5"><div class="font-bold text-xs mb-2">prompts/aios_core.md</div><pre class="text-xs whitespace-pre-wrap opacity-80"># AI OS Prompt Layer for .c25_db
-
-Operational directive:
-- Reason before action
-- Validate tool output
-- Maintain human approval for risky operations
-- Prefer modular solutions
-- Preserve memory and context integrity
-- Keep all state changes auditable
-</pre></div><div class="mb-4 p-4 rounded border border-white/10 bg-white/5"><div class="font-bold text-xs mb-2">scripts/aios_bootstrap.sh</div><pre class="text-xs whitespace-pre-wrap opacity-80">#!/usr/bin/env bash
-set -euo pipefail
-
-echo &quot;AI OS bootstrap initiated for .c25_db&quot;
-echo &quot;Plan -&gt; Reason -&gt; Tool -&gt; Validate -&gt; Repeat&quot;
-</pre></div></main>
-<div id="m" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
-<div class="w-full max-w-xl rounded-xl border border-white/20 bg-slate-950 p-4 flex flex-col gap-3 max-h-[80vh]">
-<div class="flex justify-between items-center border-b border-white/10 pb-2">
-<span class="font-bold text-sm">.c25_db // AI Prompt</span>
-<button onclick="m.style.display='none'" class="text-xs px-2 py-1 border border-white/20 rounded">X</button>
-</div>
-<div id="log" class="overflow-y-auto text-xs space-y-2 min-h-[150px] opacity-90"><div>Prompt ready. Search codebase or ask about functions:</div></div>
-<div class="flex gap-2">
-<input id="q" autofocus onkeydown="if(event.key==='Enter')ask()" placeholder="Ask .c25_db..." class="flex-1 bg-black border border-white/20 rounded px-3 py-2 text-sm">
-<button onclick="ask()" class="bg-white text-black font-bold px-4 py-2 rounded text-sm">Send</button>
-</div></div></div>
-<script id="db" type="application/json">[{"path": "c25_db.py", "content": "#!/usr/bin/env python3\n\"\"\"C25 SQLite Persistence - Sovereign, Offline-First, Queryable\"\"\"\n\nimport sqlite3, json, time, hashlib, os\nfrom pathlib import Path\nfrom typing import Optional, List, Dict, Any\nfrom datetime import datetime\nfrom contextlib import contextmanager\n\nDB_PATH = os.path.expanduser(\"~/.c25_db/c25_sovereign.db\")\n\n@contextmanager\ndef get_db():\n    \"\"\"Context manager for database connections\"\"\"\n    Path(DB_PATH).parent.mkdir(parents=True, exist_ok=True)\n    conn = sqlite3.connect(DB_PATH, timeout=30)\n    conn.row_factory = sqlite3.Row\n    _init_db(conn)\n    try:\n        yield conn\n    finally:\n        conn.close()\n\ndef _init_db(conn: sqlite3.Connection):\n    \"\"\"Initialize database schema\"\"\"\n    conn.executescript(\"\"\"\n        -- Agent execution history\n        CREATE TABLE IF NOT EXISTS agent_runs (\n            id TEXT PRIMARY KEY,\n            agent_name TEXT NOT NULL,\n            task_type TEXT NOT NULL,\n            prompt TEXT,\n            response TEXT,\n            status TEXT DEFAULT 'pending',\n            started_at TEXT NOT NULL,\n            completed_at TEXT,\n            tokens_used INTEGER,\n            latency_ms REAL,\n            error TEXT,\n            metadata TEXT,\n            user_id TEXT\n        );\n        \n        -- Agent-to-agent messages\n        CREATE TABLE IF NOT EXISTS agent_messages (\n            id TEXT PRIMARY KEY,\n            from_agent TEXT NOT NULL,\n            to_agent TEXT NOT NULL,\n            message_type TEXT NOT NULL,\n            content TEXT NOT NULL,\n            status TEXT DEFAULT 'pending',\n            created_at TEXT NOT NULL,\n            delivered_at TEXT,\n            read_at TEXT,\n            metadata TEXT\n        );\n        \n        -- User sessions & auth\n        CREATE TABLE IF NOT EXISTS user_sessions (\n            id TEXT PRIMARY KEY,\n            user_id TEXT NOT NULL,\n            bio_hash TEXT,\n            created_at TEXT NOT NULL,\n            last_activity TEXT,\n            expires_at TEXT,\n            metadata TEXT\n        );\n        \n        -- LLM request cache (for sovereignty audit)\n        CREATE TABLE IF NOT EXISTS llm_cache (\n            id TEXT PRIMARY KEY,\n            provider TEXT NOT NULL,\n            model TEXT NOT NULL,\n            prompt_hash TEXT NOT NULL,\n            response TEXT,\n            tokens_used INTEGER,\n            latency_ms REAL,\n            cached_at TEXT NOT NULL,\n            expires_at TEXT\n        );\n        \n        -- Indexes for performance\n        CREATE INDEX IF NOT EXISTS idx_agent_runs_user ON agent_runs(user_id, started_at DESC);\n        CREATE INDEX IF NOT EXISTS idx_agent_messages_to ON agent_messages(to_agent, status, created_at);\n        CREATE INDEX IF NOT EXISTS idx_llm_cache_hash ON llm_cache(prompt_hash, provider);\n    \"\"\")\n    conn.commit()\n\n# Agent Runs\ndef save_agent_run(agent_name: str, task_type: str, prompt: str, response: str,\n                  status: str = 'completed', tokens_used: int = None,\n                  latency_ms: float = None, error: str = None,\n                  metadata: Dict = None, user_id: str = None) -> str:\n    \"\"\"Save an agent execution to database\"\"\"\n    run_id = hashlib.sha256(f\"{agent_name}:{task_type}:{time.time()}\".encode()).hexdigest()[:16]\n    now = datetime.now().isoformat()\n    \n    with get_db() as conn:\n        conn.execute(\"\"\"\n            INSERT INTO agent_runs \n            (id, agent_name, task_type, prompt, response, status, started_at, completed_at, \n             tokens_used, latency_ms, error, metadata, user_id)\n            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)\n        \"\"\", (\n            run_id, agent_name, task_type, prompt, response, status, now, \n            now if status != 'pending' else None,\n            tokens_used, latency_ms, error,\n            json.dumps(metadata) if metadata else None,\n            user_id\n        ))\n        conn.commit()\n    \n    return run_id\n\ndef get_agent_history(user_id: Optional[str] = None, agent_name: Optional[str] = None,\n                     limit: int = 50, offset: int = 0) -> List[Dict]:\n    \"\"\"Query agent execution history\"\"\"\n    with get_db() as conn:\n        query = \"SELECT * FROM agent_runs WHERE 1=1\"\n        params = []\n        if user_id:\n            query += \" AND user_id = ?\"\n            params.append(user_id)\n        if agent_name:\n            query += \" AND agent_name = ?\"\n            params.append(agent_name)\n        query += \" ORDER BY started_at DESC LIMIT ? OFFSET ?\"\n        params.extend([limit, offset])\n        \n        rows = conn.execute(query, params).fetchall()\n        return [dict(row) for row in rows]\n\n# Agent Messages (for agent-to-agent communication)\ndef send_agent_message(from_agent: str, to_agent: str, message_type: str,\n                      content: str, metadata: Dict = None) -> str:\n    \"\"\"Send a message from one agent to another\"\"\"\n    msg_id = hashlib.sha256(f\"{from_agent}:{to_agent}:{time.time()}\".encode()).hexdigest()[:16]\n    now = datetime.now().isoformat()\n    \n    with get"}, {"path": "vercel.json", "content": "{\n  \"version\": 2,\n  \"buildCommand\": \"\",\n  \"outputDirectory\": \".\",\n  \"cleanUrls\": true,\n  \"trailingSlash\": false\n}\n"}, {"path": ".aios/blueprint.md", "content": "# AI OS Blueprint for .c25_db\n\nProject:\n- .c25_db\n- AI OS runtime\n\nPrimary agents:\n1. Security controls\n2. Memory orchestration\n3. Tool routing\n4. Governed execution\n\nOperational loop:\nPlan -> Reason -> Tool -> Validate -> Repeat\n\nGovernance:\n- sandbox risky shell actions\n- require human approval for high-risk operations\n- keep memory, logs, and state audited\n- validate every tool invocation\n"}, {"path": ".aios/manifest.json", "content": "{\n  \"project\": \".c25_db\",\n  \"tagline\": \"AI OS runtime\",\n  \"ai_os\": true,\n  \"layers\": {\n    \"ui\": [\"TypeScript\", \"HTML\", \"CSS\"],\n    \"orchestration\": [\"Python\", \"Agent loops\", \"Memory\", \"Model routing\"],\n    \"system_engine\": [\"C++\", \"Rust\", \"Vector DB\", \"LLM runtime\"],\n    \"kernel_core\": [\"C\", \"Assembly\", \"HAL\", \"MMU\"]\n  },\n  \"agents\": [\n    \"Security controls\",\n    \"Memory orchestration\",\n    \"Tool routing\",\n    \"Governed execution\"\n  ]\n}\n"}, {"path": "prompts/aios_core.md", "content": "# AI OS Prompt Layer for .c25_db\n\nOperational directive:\n- Reason before action\n- Validate tool output\n- Maintain human approval for risky operations\n- Prefer modular solutions\n- Preserve memory and context integrity\n- Keep all state changes auditable\n"}, {"path": "scripts/aios_bootstrap.sh", "content": "#!/usr/bin/env bash\nset -euo pipefail\n\necho \"AI OS bootstrap initiated for .c25_db\"\necho \"Plan -> Reason -> Tool -> Validate -> Repeat\"\n"}]</script>
-<script>
-const DB=JSON.parse(db.textContent);q.focus();
-function ask(){const v=q.value.trim();if(!v)return;q.value='';log.innerHTML+=`<div class="p-2 bg-white/10 rounded"><b>You:</b> ${v}</div>`;const h=DB.filter(f=>f.path.toLowerCase().includes(v.toLowerCase())||f.content.toLowerCase().includes(v.toLowerCase()));log.innerHTML+=`<div class="p-2 bg-white/5 rounded whitespace-pre-wrap">${h.length?h.slice(0,2).map(x=>x.path+':\n'+x.content.slice(0,400)).join('\n\n'):'Files: '+DB.map(x=>x.path).join(', ')}</div>`;log.scrollTop=log.scrollHeight;}
-</script></body></html>
+    <div class="c25-cols">
+      <section class="c25-box">
+        <h2 style="margin-top:0;font-size:1.15rem;color:#38bdf8;">Node Purpose &amp; End-User Context</h2>
+        <p style="opacity:0.85;font-size:0.93rem;line-height:1.55;">Provides verified web portal, API endpoints, and AIOS mesh integration for .c25_db.</p>
+      </section>
+      <section class="c25-box">
+        <h2 style="margin-top:0;font-size:1.15rem;color:#38bdf8;">Chained Runtime &amp; Manifests</h2>
+        <p style="font-size:0.88rem;line-height:1.65;">
+          <strong>Entrypoint Chain:</strong> <code>./entrypoint_chain.sh</code><br/>
+          <strong>Control Plane:</strong> <code>.aios/manifest.json</code> &bull; <code>BUILD_MANIFEST.json</code><br/>
+          <strong>Notebook:</strong> <code>notebooks/.c25_db_aios.ipynb</code>
+        </p>
+      </section>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
